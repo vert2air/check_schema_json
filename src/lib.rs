@@ -65,6 +65,10 @@ pub enum Error {
     SchemaCompile(String),
 }
 
+fn normalize_path(path: &Path) -> String {
+    path.to_string_lossy().replace("\\", "/")
+}
+
 /// メイン処理。
 pub fn run(opts: Options) -> Result<(), Error> {
     let schema_value = read_json(&opts.schema_path)?;
@@ -75,7 +79,7 @@ pub fn run(opts: Options) -> Result<(), Error> {
         let value = match read_json(path) {
             Ok(v) => v,
             Err(e) => {
-                println!("NG: {}", path.display());
+                println!("NG: {}", normalize_path(path));
                 eprintln!("{e}");
                 continue;
             }
@@ -88,7 +92,7 @@ pub fn run(opts: Options) -> Result<(), Error> {
 
         for err in errors {
             if !has_error {
-                println!("NG: {}", path.display());
+                println!("NG: {}", normalize_path(path));
                 has_error = true;
             }
 
@@ -118,7 +122,7 @@ pub fn run(opts: Options) -> Result<(), Error> {
         }
 
         if !has_error && opts.print_ok {
-            println!("OK: {}", path.display());
+            println!("OK: {}", normalize_path(path));
         }
     }
 
