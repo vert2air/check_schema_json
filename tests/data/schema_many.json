@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "age": { "type": "integer" },
+    "name": { "type": "string" },
+    "active": { "type": "boolean" }
+  },
+  "required": ["age", "name", "active"]
+}
