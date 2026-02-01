@@ -5,7 +5,11 @@ use check_schema_json::{run, Options};
 use proptest::prelude::*;
 use serde_json::json;
 
-fn write_temp_json(dir: &PathBuf, name: &str, value: &serde_json::Value) -> PathBuf {
+fn write_temp_json(
+    dir: &PathBuf,
+    name: &str,
+    value: &serde_json::Value,
+) -> PathBuf {
     let path = dir.join(name);
     fs::write(&path, value.to_string()).unwrap();
     path

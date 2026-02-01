@@ -130,19 +130,13 @@ pub fn run(opts: Options) -> Result<(), Error> {
 }
 
 fn read_json(path: &Path) -> Result<Value, Error> {
-    let mut f = File::open(path).map_err(|e| Error::Io {
-        path: path.to_path_buf(),
-        source: e,
-    })?;
+    let mut f = File::open(path)
+        .map_err(|e| Error::Io { path: path.to_path_buf(), source: e })?;
     let mut s = String::new();
-    f.read_to_string(&mut s).map_err(|e| Error::Io {
-        path: path.to_path_buf(),
-        source: e,
-    })?;
-    let v = serde_json::from_str(&s).map_err(|e| Error::Json {
-        path: path.to_path_buf(),
-        source: e,
-    })?;
+    f.read_to_string(&mut s)
+        .map_err(|e| Error::Io { path: path.to_path_buf(), source: e })?;
+    let v = serde_json::from_str(&s)
+        .map_err(|e| Error::Json { path: path.to_path_buf(), source: e })?;
     Ok(v)
 }
 

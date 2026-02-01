@@ -33,7 +33,9 @@ fn main() {
         match arg.as_str() {
             "-s" => {
                 let p = args.next().unwrap_or_else(|| {
-                    eprintln!("-s オプションにはスキーマファイルを指定してください");
+                    eprintln!(
+                        "-s オプションにはスキーマファイルを指定してください"
+                    );
                     std::process::exit(1);
                 });
                 schema_path = Some(PathBuf::from(p));
@@ -79,12 +81,8 @@ fn main() {
         std::process::exit(1);
     }
 
-    let opts = Options {
-        schema_path,
-        input_files: inputs,
-        print_ok,
-        max_errors,
-    };
+    let opts =
+        Options { schema_path, input_files: inputs, print_ok, max_errors };
 
     if let Err(e) = run(opts) {
         eprintln!("{e}");
