@@ -87,10 +87,9 @@ pub fn run(opts: Options) -> Result<(), Error> {
 
         let errors = validator.iter_errors(&value);
 
-        let mut printed = 0usize;
         let mut has_error = false;
 
-        for err in errors {
+        for (printed, err) in errors.enumerate() {
             if !has_error {
                 println!("NG: {}", normalize_path(path));
                 has_error = true;
@@ -117,8 +116,6 @@ pub fn run(opts: Options) -> Result<(), Error> {
                     println!("  undef: {} ({:?})", pointer, kind);
                 }
             }
-
-            printed += 1;
         }
 
         if !has_error && opts.print_ok {
