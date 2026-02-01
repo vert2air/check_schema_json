@@ -1,0 +1,8 @@
+{
+  "$id": "https://example.com/defs.json",
+  "definitions": {
+    "ageType": {
+      "type": "integer"
+    }
+  }
+}
