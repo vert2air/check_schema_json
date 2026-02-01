@@ -1,4 +1,4 @@
-use assert_cmd::Command;
+use assert_cmd::cargo_bin_cmd;
 use predicates::str::contains;
 use std::fs;
 use std::path::PathBuf;
@@ -26,9 +26,8 @@ fn cli_prints_ok_with_ok_flag() {
     let json_ok = r#"{ "age": 42 }"#;
     let json_path = write_temp(&dir, "ok.json", json_ok);
 
-    Command::cargo_bin("check_schema_json")
-        .unwrap()
-        .arg("-s")
+    let mut cmd = cargo_bin_cmd!("check_schema_json");
+    cmd.arg("-s")
         .arg(&schema_path)
         .arg("--ok")
         .arg(&json_path)

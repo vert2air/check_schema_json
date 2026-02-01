@@ -1,4 +1,4 @@
-use assert_cmd::Command;
+use assert_cmd::cargo_bin_cmd;
 use predicates::str::contains;
 use std::path::PathBuf;
 
@@ -8,9 +8,8 @@ fn data(name: &str) -> PathBuf {
 
 #[test]
 fn argo_ok_output() {
-    Command::cargo_bin("check_schema_json")
-        .unwrap()
-        .args([
+    let mut cmd = cargo_bin_cmd!("check_schema_json");
+    cmd.args([
             "-s",
             data("schema_object_age.json").to_str().unwrap(),
             "--ok",
@@ -23,9 +22,8 @@ fn argo_ok_output() {
 
 #[test]
 fn argo_type_miss() {
-    Command::cargo_bin("check_schema_json")
-        .unwrap()
-        .args([
+    let mut cmd = cargo_bin_cmd!("check_schema_json");
+    cmd.args([
             "-s",
             data("schema_object_age.json").to_str().unwrap(),
             data("ng_age_type.json").to_str().unwrap(),
@@ -38,9 +36,8 @@ fn argo_type_miss() {
 
 #[test]
 fn argo_max_errors() {
-    Command::cargo_bin("check_schema_json")
-        .unwrap()
-        .args([
+    let mut cmd = cargo_bin_cmd!("check_schema_json");
+    cmd.args([
             "-s",
             data("schema_many.json").to_str().unwrap(),
             "--max",
