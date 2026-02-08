@@ -1,9 +1,9 @@
 use assert_cmd::cargo_bin_cmd;
 use predicates::str::contains;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-fn write_temp(dir: &PathBuf, name: &str, content: &str) -> PathBuf {
+fn write_temp(dir: &Path, name: &str, content: &str) -> PathBuf {
     let path = dir.join(name);
     fs::write(&path, content).unwrap();
     path

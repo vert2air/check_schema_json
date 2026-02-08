@@ -1,12 +1,12 @@
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use check_schema_json::{run, Options};
 use proptest::prelude::*;
 use serde_json::json;
 
 fn write_temp_json(
-    dir: &PathBuf,
+    dir: &Path,
     name: &str,
     value: &serde_json::Value,
 ) -> PathBuf {
